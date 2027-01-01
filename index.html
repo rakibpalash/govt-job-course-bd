@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="বাংলাদেশের সরকারি চাকরির প্রস্তুতিতে নিজের গতিতে একের পর এক বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান ও আইসিটি লেসন শেষ করো।">
+  <title>প্রস্তুতি — সরকারি চাকরির লেসন কোর্স</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="lessons.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="প্রধান মেনু">
+      <a class="brand" href="#home" data-view="home" aria-label="প্রস্তুতি হোম">
+        <span class="brand-mark">প</span><span>প্রস্তুতি<span class="brand-dot">.</span></span>
+      </a>
+      <div class="side-label">তোমার পড়াশোনা</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> আজকের পড়া</button>
+        <button class="nav-item" data-view="course"><span class="nav-icon">▤</span> সব লেসন <span class="nav-count" id="nav-count">২১</span></button>
+      </nav>
+      <div class="side-label subject-label">বিষয়</div>
+      <nav class="subject-nav" id="subject-nav" aria-label="বিষয় অনুযায়ী লেসন"></nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><span class="tip-spark">✳</span><strong>ছোট ছোট নিয়মিত পড়া</strong><span>প্রতিদিন একটু এগোলেই তিন মাসে অনেকটা পথ যাবে।</span></div>
+        <a class="side-source" href="https://web.livemcq.com/grade-9-20" target="_blank" rel="noreferrer">LiveMCQ-এর গ্রেড গাইড <span>↗</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <a class="mobile-brand home-link" href="#home" data-view="home" aria-label="প্রস্তুতি হোম"><span class="brand-mark">প</span> প্রস্তুতি<span class="brand-dot">.</span></a>
+        <div class="breadcrumb"><span>আমার কোর্স</span><span class="crumb-slash">/</span><strong id="crumb-current">আজকের পড়া</strong></div>
+        <button class="mobile-course-link" data-view="course">লেসন তালিকা ↓</button>
+        <div class="top-actions"><span class="saved-chip"><span class="saved-dot"></span> এই ব্রাউজারে অগ্রগতি সেভ হয়</span></div>
+      </header>
+
+      <section class="view" id="home-view">
+        <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> তোমার প্রস্তুতির জায়গা</p><h1>আজ একটু এগিয়ে যাই<span class="green-period">.</span></h1><p class="welcome-copy">নিজের গতিতে পড়ো। একটি লেসন শেষ হলে পরেরটি এখানে পাবে।</p></div><div class="date-note"><span class="date-icon">◷</span><span id="today-date"></span></div></div>
+
+        <section class="hero-card" aria-labelledby="hero-title">
+          <div class="hero-copy"><div class="hero-kicker"><span class="live-dot"></span> তোমার পরের ধাপ</div><p class="hero-overline" id="hero-subject">শুরু করা যাক</p><h2 id="hero-title">প্রথম লেসনটি বেছে নাও</h2><p id="hero-desc">কোনো তাড়া নেই—লেসন ধরে এগোও, নিজের অগ্রগতি নিজেই দেখো।</p><button class="button button-light" id="continue-button">লেসন শুরু করো <span>↗</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-paper"><span class="paper-tag">আজকের লক্ষ্য</span><span class="paper-title">একটি লেসন<br>একবারে</span><span class="paper-rule"></span><span class="paper-check">✓</span></div><span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✳</span><span class="art-number">০১</span></div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="progress-card panel"><div class="panel-heading"><div><p class="eyebrow small-eyebrow">তোমার যাত্রা</p><h2>কোর্সের অগ্রগতি</h2></div><span class="progress-percentage" id="progress-percent">০%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="progress-foot"><span id="progress-label">০ / ২০ লেসন শেষ</span><span class="progress-caption">নিজের গতিতে এগোও</span></div><div class="mini-subjects" id="mini-subjects"></div></section>
+          <section class="streak-card panel"><div class="streak-icon">✦</div><p class="eyebrow small-eyebrow">আজকের লক্ষ্য</p><h2>একটি লেসন</h2><p class="streak-copy">সময় হলে এসে পড়ো—তোমার জায়গাটা এখানেই থাকবে।</p><div class="streak-bottom"><div class="week-dots" aria-label="সপ্তাহের পড়ার দিন"><i class="done">র</i><i>সো</i><i>ম</i><i>বু</i><i>বৃ</i><i>শু</i><i>শু</i></div><span class="streak-caption">ছোট অভ্যাস, বড় প্রস্তুতি</span></div></section>
+        </div>
+
+        <section class="next-section"><div class="section-heading"><div><p class="eyebrow small-eyebrow">ধাপে ধাপে প্রস্তুতি</p><h2>পরের লেসনগুলো</h2></div><button class="text-button" data-view="course">সব লেসন দেখো <span>→</span></button></div><div class="lesson-preview-grid" id="lesson-preview-grid"></div></section>
+
+        <section class="source-note"><span class="source-note-icon">i</span><div><strong>সিলেবাস সম্পর্কে</strong><p>এটি ১৬তম গ্রেডের সব পদের নির্দিষ্ট সরকারি সিলেবাস নয়। পদ ও নিয়োগ বিজ্ঞপ্তিভেদে বিষয় আলাদা হতে পারে। LiveMCQ-এর <a href="https://web.livemcq.com/grade-9-20" target="_blank" rel="noreferrer">৯ম–২০তম গ্রেড গাইড</a> এবং <a href="https://web.livemcq.com/features/topic-guru" target="_blank" rel="noreferrer">টপিক গুরু পরিচিতি</a> দেখে সাধারণ বিষয় সাজানো হয়েছে। lesson ও quiz-এর লেখা নিজের ভাষায় তৈরি; LiveMCQ-এর প্রশ্নব্যাংক নেওয়া হয়নি।</p></div></section>
+      </section>
+
+      <section class="view hidden" id="course-view"><div class="page-heading"><p class="eyebrow"><span class="eyebrow-line"></span> তোমার নিজের গতির কোর্স</p><h1>সব লেসন<span class="green-period">.</span></h1><p>বিষয় বেছে নাও, লেসন পড়ো, ছোট কুইজ দাও—তারপর পরের ধাপে এগিয়ে যাও।</p></div><div class="course-filters" id="course-filters"></div><div class="course-list" id="course-list"></div></section>
+
+      <section class="view hidden" id="lesson-view"><div class="lesson-topline"><button class="back-button" id="back-button">← <span>কোর্সে ফিরো</span></button><span class="lesson-position" id="lesson-position"></span></div><article class="lesson-article"><div class="lesson-meta"><span class="lesson-subject-pill" id="lesson-subject-pill"></span><span id="lesson-reading-time"></span></div><h1 id="lesson-title"></h1><p class="lesson-lead" id="lesson-lead"></p><div class="lesson-content" id="lesson-content"></div><section class="quiz-box" id="quiz-box"><div class="quiz-heading"><span class="quiz-icon">?</span><div><p class="eyebrow small-eyebrow">নিজেকে যাচাই করো</p><h2>ছোট্ট কুইজ</h2></div><span class="quiz-count" id="quiz-count"></span></div><div id="quiz-questions"></div><button class="button button-dark" id="check-quiz">উত্তর মিলিয়ে দেখি <span>→</span></button><div class="quiz-result" id="quiz-result" aria-live="polite"></div></section><div class="complete-row"><div><strong id="complete-title">লেসন শেষ?</strong><p>পড়া ও কুইজ হয়ে গেলে শেষ হিসেবে চিহ্নিত করো।</p></div><button class="button button-complete" id="complete-button">✓ <span>লেসন শেষ করেছি</span></button></div><div class="lesson-source" id="lesson-source"></div></article><div class="lesson-bottom-nav"><button class="text-button" id="prev-lesson">← আগের লেসন</button><button class="text-button" id="next-lesson">পরের লেসন <span>→</span></button></div></section>
+
+      <footer class="app-footer"><span>প্রস্তুতি<span class="green-period">.</span> · একবারে একটি লেসন</span><button id="reset-progress" class="reset-button">অগ্রগতি মুছুন</button></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
